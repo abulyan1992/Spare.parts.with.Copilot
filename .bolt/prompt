@@ -1,0 +1,30 @@
+# PartVault project architecture rules
+
+## Product continuity
+- Treat every future request as an extension of the existing PartVault inventory application.
+- Never rewrite an existing page or replace a working user flow unless the user explicitly asks for that change.
+- Never delete existing functionality. Preserve current behavior while adding new capabilities.
+- Build new features in separate, focused modules and compose them into existing screens.
+- Prefer small, reusable components over duplicated markup.
+
+## Data and persistence
+- Supabase is the single source of truth for catalog, stock, location, supplier, cart, checkout, and order-history data.
+- Do not use hard-coded sample arrays as the application data source once the corresponding Supabase table exists.
+- Use explicit loading, empty, and error states for Supabase reads and writes.
+- Use safe pagination and indexed filters for catalog data sized for 50,000+ spare parts.
+- Keep database access behind typed data-access modules rather than scattering queries through UI components.
+- Do not add authentication unless the user explicitly requests it. For the current no-sign-in catalog, use the shared public access pattern required by the database guidance.
+
+## TypeScript and quality
+- TypeScript strict mode is required for all new code.
+- Import every referenced symbol explicitly and use the `@/` alias for project modules.
+- Match the existing formatting and naming conventions.
+- Keep files focused and readable; split unrelated concerns into separate modules.
+- Reuse existing utilities and components before creating new ones.
+- Verify user-facing features before reporting them complete and fix build or type errors before finishing.
+
+## UI and design continuity
+- Preserve the PartVault visual language: airy white surfaces, soft grey panels, friendly cobalt blue, readable geometric typography, rounded cards, and generous spacing.
+- Use responsive layouts and accessible controls with visible focus and hover states.
+- Use Lucide React icons for interface symbols and logos.
+- Enhance interactions with restrained transitions and micro-interactions without sacrificing clarity.
