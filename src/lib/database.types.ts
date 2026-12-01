@@ -1,0 +1,38 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+type Timestamps = { created_at: string; updated_at: string };
+type Table<Row, Insert = Partial<Row>, Update = Partial<Row>> = { Row: Row; Insert: Insert; Update: Update; Relationships: [] };
+
+export type Database = {
+  public: {
+    Tables: {
+      parts: Table<{
+        id: string; part_number: string; name: string; category: string; make: string; model: string; year: number; price: number; stock_quantity: number; location: string; visual_type: string; created_at: string; updated_at: string;
+      }>;
+      users: Table<{
+        id: string; email: string; full_name_en: string; full_name_ar: string | null; phone: string | null; role: 'admin' | 'inventory_manager' | 'purchasing' | 'viewer'; is_active: boolean; created_at: string; updated_at: string;
+      }>;
+      manufacturers: Table<{
+        id: string; code: string; name: string; country: string | null; created_at: string; updated_at: string;
+      }>;
+      locations: Table<{
+        id: string; warehouse: string; rack: string; shelf: string; bin_location: string; description: string | null; created_at: string; updated_at: string;
+      }>;
+      spare_parts: Table<{
+        id: string; sap_material_number: string; part_number: string; part_name_en: string; description_ar: string | null; manufacturer: string; quantity: number; minimum_stock: number; criticality: 'low' | 'normal' | 'high' | 'critical'; warehouse: string; rack: string; shelf: string; bin_location: string; unit_price_usd: number; unit_price_yer: number; image_url: string | null; machine_code: string | null; equipment_number: string | null; three_year_average_consumption: number; created_at: string; updated_at: string;
+      }>;
+      purchase_requests: Table<{
+        id: string; request_number: string; spare_part_id: string; requested_by: string; approved_by: string | null; requested_quantity: number; required_by: string | null; status: 'draft' | 'submitted' | 'approved' | 'ordered' | 'received' | 'rejected' | 'cancelled'; justification: string | null; created_at: string; updated_at: string;
+      }>;
+      notifications: Table<{
+        id: string; user_id: string; purchase_request_id: string | null; title_en: string; title_ar: string | null; message_en: string; message_ar: string | null; notification_type: 'info' | 'warning' | 'critical' | 'success'; is_read: boolean; created_at: string;
+      }>;
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
+};
+
+export type TimestampFields = Timestamps;
