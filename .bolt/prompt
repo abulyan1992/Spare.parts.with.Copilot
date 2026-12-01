@@ -25,6 +25,27 @@
 
 ## UI and design continuity
 - Preserve the PartVault visual language: airy white surfaces, soft grey panels, friendly cobalt blue, readable geometric typography, rounded cards, and generous spacing.
-- Use responsive layouts and accessible controls with visible focus and hover states.
+- Use responsive layouts and accessible controls with visible focus and hover states across desktop, tablet, and mobile.
+- Support English left-to-right and Arabic right-to-left layouts throughout the application, including navigation, forms, tables, cards, spacing, icons, and alignment.
+- Keep all user-facing labels, messages, button text, headings, and navigation items in the translation system. Never hard-code display text directly in page markup.
 - Use Lucide React icons for interface symbols and logos.
 - Enhance interactions with restrained transitions and micro-interactions without sacrificing clarity.
+
+## Application structure
+- Organize code in a modular folder structure by business module.
+- Create separate pages for each business module rather than stacking unrelated workflows into one screen.
+- Add new features as focused modules and compose them into the relevant page.
+- Use lazy loading for pages and heavier feature modules where it improves initial load performance.
+- Never duplicate functionality. Reuse shared components, hooks, data-access helpers, types, and translation keys.
+
+## Access control
+- Use role-based access control for protected business actions and views.
+- Enforce permissions in the data layer and database policies, not only by hiding controls in the interface.
+- Keep roles and permissions separate from user-editable profile metadata.
+- Follow least privilege: grant users only the access required for their assigned role.
+- Do not add authentication or roles until the user explicitly requests a sign-in experience; once requested, build the complete sign-in, role, and permission flow together.
+
+## Data and database documentation
+- Never create mock data unless the user explicitly requests it. Use Supabase as the source of truth for real application data.
+- Optimize catalog and inventory tables for large datasets, including indexed filters, safe pagination, and bounded result sets.
+- Document every database change with a migration summary covering tables, columns, indexes, access policies, and important operational notes.
