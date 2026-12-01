@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import type { Database } from '@/lib/database.types';
 
 type SparePart = Database['public']['Tables']['spare_parts']['Row'];
+export const SPARE_PARTS_PAGE_SIZE = 25;
 
 export type SparePartFilters = {
   search?: string;
@@ -10,10 +11,17 @@ export type SparePartFilters = {
   warehouse?: string;
 };
 
-export async function listSpareParts(filters: SparePartFilters = {}, page = 0, pageSize = 50): Promise<{ data: SparePart[]; count: number }> {
+export type SparePartSort = 'part_name_en' | 'sap_material_number' | 'part_number' | 'quantity' | 'criticality' | 'warehouse';
+
+export type SparePartOrder = { column: SparePartSort; ascending: boolean };
+
+export type SparePartInsert = Database['public']['Tables']['spare_parts']['Insert'];
+export type SparePartUpdate = Database['public']['Tables']['spare_parts']['Update'];
+
+export async function listSpareParts(filters: SparePartFilters = {}, page = 0, pageSize = 50, order: SparePartOrder = { column: 'part_name_en', ascending: true }): Promise<{ data: SparePart[]; count: number }> {
   const from = page * pageSize;
   const to = from + pageSize - 1;
-  let query = supabase.from('spare_parts').select('*', { count: 'exact' }).order('part_name_en').range(from, to);
+  let query = supabase.from('spare_parts').select('*', { count: 'exact' }).order(order.column, { ascending: order.ascending }).range(from, to);
 
   if (filters.search?.trim()) {
     const value = filters.search.trim();
@@ -26,4 +34,23 @@ export async function listSpareParts(filters: SparePartFilters = {}, page = 0, p
   const { data, error, count } = await query;
   if (error) throw error;
   return { data: (data ?? []) as SparePart[], count: count ?? 0 };
+}
+
+export async function createSparePart(values: SparePartInsert): Promise<SparePart> {
+  const { data, error } = await supabase.from('spare_parts').insert(values).select('*').maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error('Part was not created');
+  return data as SparePart;
+}
+
+export async function updateSparePart(id: string, values: SparePartUpdate): Promise<SparePart> {
+  const { data, error } = await supabase.from('spare_parts').update(values).eq('id', id).select('*').maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error('Part was not updated');
+  return data as SparePart;
+}
+
+export async function deleteSparePart(id: string): Promise<void> {
+  const { error } = await supabase.from('spare_parts').delete().eq('id', id);
+  if (error) throw error;
 }
