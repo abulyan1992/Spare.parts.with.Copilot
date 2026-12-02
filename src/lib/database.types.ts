@@ -28,7 +28,20 @@ export type Database = {
         id: string; user_id: string; purchase_request_id: string | null; title_en: string; title_ar: string | null; message_en: string; message_ar: string | null; notification_type: 'info' | 'warning' | 'critical' | 'success'; is_read: boolean; created_at: string;
       }>;
     };
-    Views: Record<string, never>;
+    Views: {
+      v_inventory_summary: Table<{
+        total_parts: number; low_stock_parts: number; critical_parts: number; inventory_value_usd: number; new_parts_30d: number;
+      }>;
+      v_stock_by_criticality: Table<{
+        criticality: 'low' | 'normal' | 'high' | 'critical'; total_quantity: number; parts_count: number;
+      }>;
+      v_inventory_value_by_manufacturer: Table<{
+        manufacturer: string; inventory_value_usd: number; parts_count: number;
+      }>;
+      v_monthly_consumption: Table<{
+        month: string; requested_quantity: number;
+      }>;
+    };
     Functions: Record<string, never>;
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
