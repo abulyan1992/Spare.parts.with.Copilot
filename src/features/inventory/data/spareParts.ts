@@ -50,6 +50,12 @@ export async function updateSparePart(id: string, values: SparePartUpdate): Prom
   return data as SparePart;
 }
 
+export async function getSparePart(id: string): Promise<SparePart | null> {
+  const { data, error } = await supabase.from('spare_parts').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return (data ?? null) as SparePart | null;
+}
+
 export async function deleteSparePart(id: string): Promise<void> {
   const { error } = await supabase.from('spare_parts').delete().eq('id', id);
   if (error) throw error;

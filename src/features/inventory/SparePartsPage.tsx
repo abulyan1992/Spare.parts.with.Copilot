@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { AlertCircle, ArrowDownAZ, ArrowUpAZ, ChevronLeft, ChevronRight, ChevronsUpDown, Eye, ImageOff, Package, Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { Database } from '@/lib/database.types';
+import PartFormPage from './PartFormPage';
 import { createSparePart, deleteSparePart, listSpareParts, SPARE_PARTS_PAGE_SIZE, updateSparePart, type SparePartInsert, type SparePartOrder, type SparePartUpdate } from './data/spareParts';
 
 type SparePart = Database['public']['Tables']['spare_parts']['Row'];
 type Criticality = SparePart['criticality'];
 type ModalMode = 'create' | 'edit' | 'details' | 'delete' | null;
+type PageMode = { kind: 'list' } | { kind: 'create' } | { kind: 'edit'; partId: string };
 type FormValues = {
   sap_material_number: string;
   part_number: string;
@@ -45,6 +47,7 @@ export default function SparePartsPage() {
   const [error, setError] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
   const [modal, setModal] = useState<ModalMode>(null);
+  const [pageMode, setPageMode] = useState<PageMode>({ kind: 'list' });
   const [selectedPart, setSelectedPart] = useState<SparePart | null>(null);
   const [form, setForm] = useState<FormValues>(emptyForm);
   const [saving, setSaving] = useState(false);
