@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type RefObject } from 'react';
 import { AlertCircle, ArrowLeft, ImageOff, Package, Upload, X } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { Database } from '@/lib/database.types';
@@ -205,7 +205,7 @@ type ImageFieldProps = {
   uploading: boolean;
   hasImage: boolean;
   t: Translate;
-  fileInputRef: React.RefObject<HTMLInputElement | null>;
+  fileInputRef: RefObject<HTMLInputElement>;
   onFileChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onRemove: () => void;
   onUrlChange: (value: string) => void;

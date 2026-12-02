@@ -324,3 +324,36 @@ html.dark .criticality-low { color: #a7bfd3; background: #243544; } html.dark .c
 .delete-content ~ .modal-actions { padding: 21px; }
 @media (max-width: 760px) { .spare-parts-page { padding: 34px 18px 55px; } .spare-parts-heading { flex-direction: column; } .parts-toolbar { align-items: stretch; flex-wrap: wrap; } .parts-search { min-width: 100%; } .filter-control { padding-inline: 0; } .parts-select { flex: 1; } .warehouse-input { flex: 1; width: auto; } .clear-filters { margin-inline-start: auto; } .form-grid { grid-template-columns: 1fr; } .form-field-wide { grid-column: auto; } }
 @media (max-width: 430px) { .parts-pagination { padding-inline: 12px; } .parts-pagination span { font-size: 10px; } .modal-backdrop { padding: 12px; } .modal-card { max-height: calc(100vh - 24px); } .details-grid { grid-template-columns: 1fr; } }
+
+/* Spare part form page */
+.part-form-page { padding: 40px 34px 65px; display: flex; flex-direction: column; gap: 22px; }
+.part-form-loading { min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--shell-muted); }
+.part-form-heading { display: flex; flex-direction: column; gap: 13px; }
+.part-form-heading h1 { color: var(--shell-text); font: 700 27px/1.2 'Space Grotesk', sans-serif; }
+.part-form-heading p { margin-top: 8px; color: var(--shell-muted); font-size: 13px; line-height: 1.55; }
+.back-link { width: fit-content; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; color: var(--shell-muted); background: var(--shell-surface); border: 1px solid var(--shell-border); border-radius: 7px; font-size: 11px; font-weight: 700; transition: color .2s, border-color .2s, transform .2s; }
+.back-link:hover { color: var(--shell-blue); border-color: var(--shell-blue); transform: translateX(-1px); }
+html[dir='rtl'] .back-link:hover { transform: translateX(1px); }
+.back-link svg { transform: scaleX(1); }
+html[dir='rtl'] .back-link svg { transform: scaleX(-1); }
+.part-form-card { display: flex; flex-direction: column; gap: 6px; padding: 26px 24px; border: 1px solid var(--shell-border); border-radius: 12px; background: var(--shell-surface); box-shadow: 0 4px 18px rgba(10, 26, 43, .05); }
+.form-section { padding: 0 0 18px; border: 0; }
+.form-section + .form-section { padding-top: 18px; border-top: 1px solid var(--shell-border); }
+.form-section:last-of-type { padding-bottom: 0; }
+.form-section legend { padding: 0 0 13px; color: var(--shell-text); font: 700 13px 'Space Grotesk', sans-serif; letter-spacing: .02em; }
+.field-error { color: #a64f43; font-size: 10px; font-style: normal; font-weight: 600; }
+.form-field input[aria-invalid='true'], .form-field input[aria-invalid='true']:focus { border-color: #c55e4c; box-shadow: 0 0 0 3px rgba(197, 94, 76, .14); }
+html.dark .field-error { color: #f1a097; }
+html.dark .form-field input[aria-invalid='true'], html.dark .form-field input[aria-invalid='true']:focus { border-color: #d17b6b; box-shadow: 0 0 0 3px rgba(209, 123, 107, .2); }
+.part-form-actions { padding-top: 20px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--shell-border); }
+.image-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+.image-field > span { color: var(--shell-muted); font-size: 10px; font-weight: 700; }
+.image-drop { width: 148px; height: 148px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1.5px dashed var(--shell-border); border-radius: 10px; color: var(--shell-muted); background: var(--shell-bg); }
+.image-drop img { width: 100%; height: 100%; object-fit: cover; }
+.image-drop-overlay { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(10, 22, 34, .6); font-size: 11px; font-weight: 700; }
+.image-remove { position: absolute; top: 7px; inset-inline-end: 7px; width: 26px; height: 26px; display: grid; place-items: center; color: #fff; background: rgba(10, 22, 34, .62); border-radius: 6px; }
+.image-remove:hover { background: rgba(197, 94, 76, .92); }
+.image-field-buttons { display: flex; }
+.image-field small { color: var(--shell-muted); font-size: 10px; }
+@media (max-width: 760px) { .part-form-page { padding: 30px 18px 50px; } .part-form-actions { flex-direction: column-reverse; } .part-form-actions button { width: 100%; } }
+
