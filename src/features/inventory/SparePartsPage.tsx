@@ -54,7 +54,7 @@ export default function SparePartsPage() {
     setLoading(true);
     setError('');
     try {
-      const result = await listSpareParts(filters, page, SPARE_PARTS_PAGE_SIZE, order);
+      const result = await listSpareParts({ ...filters, criticality: filters.criticality || undefined }, page, SPARE_PARTS_PAGE_SIZE, order);
       setParts(result.data);
       setTotal(result.count);
     } catch {
