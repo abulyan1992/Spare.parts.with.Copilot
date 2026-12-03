@@ -159,6 +159,8 @@ export const translations = {
     chartNoData: 'No data to display yet.',
     topConsumedParts: 'Top consumed parts',
     topConsumedHint: 'Highest 3-year average consumption',
+    storageLocation: 'Storage location',
+    equipmentDetails: 'Equipment details',
   },
   ar: {
     brand: 'إلكترا كور',
@@ -318,6 +320,8 @@ export const translations = {
     chartNoData: 'لا توجد بيانات للعرض بعد.',
     topConsumedParts: 'أكثر القطع استهلاكاً',
     topConsumedHint: 'الأعلى في متوسط الاستهلاك لثلاث سنوات',
+    storageLocation: 'موقع التخزين',
+    equipmentDetails: 'تفاصيل المعدات',
   },
 } as const;
 

@@ -19,7 +19,7 @@ export type Database = {
         id: string; warehouse: string; rack: string; shelf: string; bin_location: string; description: string | null; created_at: string; updated_at: string;
       }>;
       spare_parts: Table<{
-        id: string; sap_material_number: string; part_number: string; part_name_en: string; description_ar: string | null; manufacturer: string; quantity: number; minimum_stock: number; criticality: 'low' | 'normal' | 'high' | 'critical'; warehouse: string; rack: string; shelf: string; bin_location: string; unit_price_usd: number; unit_price_yer: number; image_url: string | null; machine_code: string | null; equipment_number: string | null; three_year_average_consumption: number; created_at: string; updated_at: string;
+        id: string; sap_material_number: string; part_number: string; part_name_en: string; description_ar: string | null; manufacturer: string | null; quantity: number; minimum_stock: number; criticality: 'low' | 'normal' | 'high' | 'critical'; warehouse: string | null; rack: string | null; shelf: string | null; bin_location: string; unit_price_usd: number; unit_price_yer: number; image_url: string | null; machine_code: string | null; equipment_number: string | null; three_year_average_consumption: number; created_at: string; updated_at: string;
       }>;
       purchase_requests: Table<{
         id: string; request_number: string; spare_part_id: string; requested_by: string; approved_by: string | null; requested_quantity: number; required_by: string | null; status: 'draft' | 'submitted' | 'approved' | 'ordered' | 'received' | 'rejected' | 'cancelled'; justification: string | null; created_at: string; updated_at: string;

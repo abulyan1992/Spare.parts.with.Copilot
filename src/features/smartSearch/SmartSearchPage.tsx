@@ -191,8 +191,7 @@ function ResultRow({ part, t, locale }: ResultRowProps) {
       <div className="smart-result-codes">
         <span className="code-cell"><ScanBarcode size={12} /> {t('sapNumber')}: {part.sap_material_number}</span>
         <span className="code-cell"><ScanBarcode size={12} /> {t('partNumber')}: {part.part_number}</span>
-        {part.machine_code && <span className="code-cell"><Wrench size={12} /> {t('machineCode')}: {part.machine_code}</span>}
-        {part.equipment_number && <span className="code-cell"><Wrench size={12} /> {t('equipmentNumber')}: {part.equipment_number}</span>}
+        {part.machine_code && <span className="code-cell"><Wrench size={12} /> {t('equipmentDetails')}: {part.machine_code}</span>}
       </div>
     </div>
     <div className="smart-result-side">
@@ -201,7 +200,7 @@ function ResultRow({ part, t, locale }: ResultRowProps) {
         <strong className={isLow ? 'quantity-cell is-low' : 'quantity-cell'}>{part.quantity}</strong>
         <span>{t('quantity')}</span>
       </div>
-      <div className="smart-result-location"><MapPin size={14} /> {part.warehouse} / {part.rack} / {part.shelf} / {part.bin_location}</div>
+      <div className="smart-result-location"><MapPin size={14} /> {part.bin_location}</div>
       <div className="smart-result-prices">
         <span><BadgeDollarSign size={13} /> {t('unitPriceUsd')}: {Number(part.unit_price_usd).toLocaleString(locale, { maximumFractionDigits: 2 })}</span>
         <span>{t('unitPriceYer')}: {Number(part.unit_price_yer).toLocaleString(locale, { maximumFractionDigits: 0 })}</span>

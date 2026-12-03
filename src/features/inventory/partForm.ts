@@ -13,16 +13,11 @@ export type PartFormValues = {
   quantity: string;
   minimum_stock: string;
   criticality: Criticality;
-  warehouse: string;
-  rack: string;
-  shelf: string;
   bin_location: string;
   unit_price_usd: string;
   unit_price_yer: string;
   image_url: string;
   machine_code: string;
-  equipment_number: string;
-  three_year_average_consumption: string;
 };
 
 export const criticalityValues: Criticality[] = ['low', 'normal', 'high', 'critical'];
@@ -36,16 +31,11 @@ export const emptyPartForm: PartFormValues = {
   quantity: '0',
   minimum_stock: '0',
   criticality: 'normal',
-  warehouse: '',
-  rack: '',
-  shelf: '',
   bin_location: '',
   unit_price_usd: '0',
   unit_price_yer: '0',
   image_url: '',
   machine_code: '',
-  equipment_number: '',
-  three_year_average_consumption: '0',
 };
 
 export function partToForm(part: SparePart): PartFormValues {
@@ -54,20 +44,15 @@ export function partToForm(part: SparePart): PartFormValues {
     part_number: part.part_number,
     part_name_en: part.part_name_en,
     description_ar: part.description_ar ?? '',
-    manufacturer: part.manufacturer,
+    manufacturer: part.manufacturer ?? '',
     quantity: String(part.quantity),
     minimum_stock: String(part.minimum_stock),
     criticality: part.criticality,
-    warehouse: part.warehouse,
-    rack: part.rack,
-    shelf: part.shelf,
-    bin_location: part.bin_location,
+    bin_location: [part.warehouse, part.rack, part.shelf, part.bin_location].filter(Boolean).join(' / '),
     unit_price_usd: String(part.unit_price_usd),
     unit_price_yer: String(part.unit_price_yer),
     image_url: part.image_url ?? '',
-    machine_code: part.machine_code ?? '',
-    equipment_number: part.equipment_number ?? '',
-    three_year_average_consumption: String(part.three_year_average_consumption),
+    machine_code: [part.machine_code, part.equipment_number].filter(Boolean).join(' / '),
   };
 }
 
@@ -83,10 +68,6 @@ export function validatePartForm(
     'sap_material_number',
     'part_number',
     'part_name_en',
-    'manufacturer',
-    'warehouse',
-    'rack',
-    'shelf',
     'bin_location',
   ];
   for (const key of required) {
@@ -98,7 +79,6 @@ export function validatePartForm(
     'minimum_stock',
     'unit_price_usd',
     'unit_price_yer',
-    'three_year_average_consumption',
   ];
   for (const key of nonNegative) {
     const value = form[key].trim();
@@ -112,7 +92,7 @@ export function validatePartForm(
 
 export function partFormToPayload(form: PartFormValues): SparePartInsert {
   const trim = (value: string) => value.trim();
-  const numberOr = (value: string, fallback = 0) => (value.trim() === '' || Number.isNaN(Number(value)) ? fallback : Number(value));
+  const numberOrZero = (value: string) => (value.trim() === '' || Number.isNaN(Number(value)) ? 0 : Number(value));
   const nullIfEmpty = (value: string) => trim(value) || null;
 
   return {
@@ -120,20 +100,15 @@ export function partFormToPayload(form: PartFormValues): SparePartInsert {
     part_number: trim(form.part_number),
     part_name_en: trim(form.part_name_en),
     description_ar: nullIfEmpty(form.description_ar),
-    manufacturer: trim(form.manufacturer),
-    quantity: numberOr(form.quantity),
-    minimum_stock: numberOr(form.minimum_stock),
+    manufacturer: nullIfEmpty(form.manufacturer),
+    quantity: numberOrZero(form.quantity),
+    minimum_stock: numberOrZero(form.minimum_stock),
     criticality: form.criticality,
-    warehouse: trim(form.warehouse),
-    rack: trim(form.rack),
-    shelf: trim(form.shelf),
     bin_location: trim(form.bin_location),
-    unit_price_usd: numberOr(form.unit_price_usd),
-    unit_price_yer: numberOr(form.unit_price_yer),
+    unit_price_usd: numberOrZero(form.unit_price_usd),
+    unit_price_yer: numberOrZero(form.unit_price_yer),
     image_url: nullIfEmpty(form.image_url),
     machine_code: nullIfEmpty(form.machine_code),
-    equipment_number: nullIfEmpty(form.equipment_number),
-    three_year_average_consumption: numberOr(form.three_year_average_consumption),
   };
 }
 

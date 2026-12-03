@@ -17,7 +17,7 @@
 - Themes: light + dark mode supported throughout.
 - Layout: responsive across desktop/tablet/mobile; RTL-aware for Arabic (mirrors nav, forms, tables, cards, spacing, icons, alignment).
 - Forms: sectioned field grouping, inline validation messages under fields, image preview with remove, RTL Arabic text fields even in English mode.
-- Search UX: single search box matching multiple fields simultaneously with real-time debounced results; advanced filters in a collapsible panel; result cards show Arabic description right-aligned, all matching codes, quantity (highlighted when low), full location, and dual USD/YER prices.
+- Search UX: single search box matching multiple fields simultaneously with real-time debounced results; advanced filters in a collapsible panel; result cards show quantity (highlighted when low), full location, and dual USD/YER prices.
 - Components: Lucide React icons; reusable shared components/hooks/data-access/types; restrained transitions and micro-interactions; visible focus and hover states.
 - Patterns to prefer: small focused modules composed into pages; lazy-load pages/heavier modules; separate page per business module.
 - Patterns to avoid: duplicated markup, hard-coded display text, scattered Supabase queries in UI, stacked unrelated workflows on one screen.
@@ -27,19 +27,26 @@
 - Stack: Vite + React + TypeScript strict; `@/` alias for imports.
 - Supabase is the single source of truth (catalog, stock, location, supplier, cart, checkout, order history). No hard-coded sample arrays once tables exist.
 - Data access kept behind typed data-access modules; safe pagination + indexed filters for large catalog.
-- No authentication yet; shared public access pattern for catalog. Save/upload actions currently assume admin or inventory manager role — gated but sign-in flow not built.
-- Add Spare Part implemented as a full dedicated page (not modal); replaced prior quick-add modal to avoid duplicate flows. Edit reuses the same page. Details/delete modals preserved on the table.
-- Spare Part fields: image, English part name, Arabic description, SAP material number, part number, manufacturer, quantity, minimum stock, warehouse, rack, shelf, bin location, machine code, equipment number, USD price, YER price, criticality level.
-- Smart Search page exists in Workspace sidebar: real-time debounced multi-field search (part name, Arabic description, SAP number, part number, machine code, equipment number); advanced filters = criticality, warehouse, manufacturer, low-stock-only toggle; paginated 20/page result cards; image search intentionally excluded for now.
+- No authentication yet; shared public access pattern for catalog. Save/upload actions assume admin or inventory manager role — gated but sign-in flow not built.
+- Add Spare Part implemented as a full dedicated page (not modal); edit reuses the same page. Details/delete modals preserved on the table.
+- Simplified part form (latest schema, DB NOT NULL constraints relaxed with existing data preserved):
+  - Manufacturer code: optional.
+  - Stock & pricing (quantity, min stock, USD price, YER price): all optional; empty saves as zero; only non-negative check remains. Removed the 3-year average consumption field entirely.
+  - Storage location: single required text field replacing warehouse/rack/shelf/bin; legacy values merged into this field on edit.
+  - Equipment details: single optional field replacing machine code + equipment number; legacy values merged on edit.
+  - Kept fields: image, English part name, Arabic description, SAP material number, part number, manufacturer.
+- Storage location and equipment details now display as single fields in table, Smart Search, and details views.
+- Smart Search page exists in Workspace sidebar: real-time debounced multi-field search; advanced filters = criticality, warehouse (now via unified location), manufacturer, low-stock-only toggle; paginated 20/page result cards; image search intentionally excluded.
 - Image upload: private protected Supabase storage; PNG/JPG/WebP; max 5MB enforced server-side; short-lived secure read links; paste-URL alternative.
-- Validation: required fields + non-negative numbers; duplicate SAP/part-number checks with friendly messages.
+- Validation approach: required fields kept minimal; non-negative numbers; duplicate SAP/part-number checks with friendly messages.
 - Code quality: match existing formatting/naming; reuse utilities/components before new ones; verify features and fix build/type errors before reporting complete.
 - DB changes documented via migration summaries (tables, columns, indexes, policies, operational notes).
 
 ## Open questions & assumptions
 
-- Auth/RBAC flow intentionally deferred until explicitly requested; once requested, build sign-in + roles + permissions together with DB-policy enforcement.
-- Protected write actions (save part, upload image) currently cannot be exercised end-to-end without the unbuilt sign-in flow.
+- Auth/RBAC flow deferred until explicitly requested; once requested, build sign-in + roles + permissions together with DB-policy enforcement.
+- Protected write actions cannot be exercised end-to-end without the unbuilt sign-in flow.
 - Public catalog browsing assumed sufficient for current no-sign-in mode.
-- Image search deferred (user excluded it from Smart Search); may be requested later — build as separate capability when asked.
-- Specific Supabase table/column names and RLS policies for the spare-parts module not yet captured here; confirm against migrations when wiring further features.
+- Image search deferred; may be requested later — build as separate capability when asked.
+- Exact Supabase table/column names and RLS policies not captured here; confirm against migrations when wiring further features.
+- Whether removed fields (warehouse/rack/shelf/bin as separate values, machine code/equipment number, avg consumption) should ever be re-split or re-added is undecided; legacy data is merged into unified text fields for now.

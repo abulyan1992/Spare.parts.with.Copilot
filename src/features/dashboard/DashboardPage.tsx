@@ -109,7 +109,7 @@ export default function DashboardPage() {
       {topParts.length === 0 ? <EmptyChart label={t('chartNoData')} /> : <ol className="top-parts-list">
         {topParts.map((part, index) => <li key={part.id}>
           <span className="top-part-rank">{index + 1}</span>
-          <div className="top-part-copy"><strong>{part.part_name_en}</strong><span>{part.manufacturer}</span></div>
+          <div className="top-part-copy"><strong>{part.part_name_en}</strong><span>{part.manufacturer ?? '—'}</span></div>
           <span className={`criticality-pill criticality-${part.criticality}`}>{criticalityLabel(part.criticality, t)}</span>
           <div className="top-part-figures"><strong>{number(part.three_year_average_consumption)}</strong><span><ArrowDownAZ size={12} /> {t('averageConsumption')}</span></div>
         </li>)}

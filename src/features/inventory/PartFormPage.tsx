@@ -155,7 +155,7 @@ export default function PartFormPage({ partId, onDone, onCancel }: PartFormPageP
           <TextField label={t('partName')} value={form.part_name_en} error={fieldErrors.part_name_en} required onChange={(value) => updateForm('part_name_en', value)} />
           <TextField label={t('sapNumber')} value={form.sap_material_number} error={fieldErrors.sap_material_number} required onChange={(value) => updateForm('sap_material_number', value)} />
           <TextField label={t('partNumber')} value={form.part_number} error={fieldErrors.part_number} required onChange={(value) => updateForm('part_number', value)} />
-          <TextField label={t('manufacturerCode')} value={form.manufacturer} error={fieldErrors.manufacturer} required onChange={(value) => updateForm('manufacturer', value)} />
+          <TextField label={t('manufacturerCode')} value={form.manufacturer} error={fieldErrors.manufacturer} onChange={(value) => updateForm('manufacturer', value)} />
           <label className="form-field form-field-wide"><span>{t('descriptionArabic')}</span><textarea dir="rtl" value={form.description_ar} onChange={(event) => updateForm('description_ar', event.target.value)} rows={3} /></label>
         </div>
       </fieldset>
@@ -167,23 +167,18 @@ export default function PartFormPage({ partId, onDone, onCancel }: PartFormPageP
           <label className="form-field"><span>{t('criticality')}</span><select value={form.criticality} onChange={(event) => updateForm('criticality', event.target.value)}>{criticalityValues.map((value) => <option key={value} value={value}>{criticalityLabel(value, t)}</option>)}</select></label>
           <NumberField label={t('unitPriceUsd')} step="0.01" value={form.unit_price_usd} error={fieldErrors.unit_price_usd} onChange={(value) => updateForm('unit_price_usd', value)} />
           <NumberField label={t('unitPriceYer')} step="0.01" value={form.unit_price_yer} error={fieldErrors.unit_price_yer} onChange={(value) => updateForm('unit_price_yer', value)} />
-          <NumberField label={t('averageConsumption')} step="0.01" value={form.three_year_average_consumption} error={fieldErrors.three_year_average_consumption} onChange={(value) => updateForm('three_year_average_consumption', value)} />
         </div>
       </fieldset>
       <fieldset className="form-section">
         <legend>{t('formSectionLocation')}</legend>
         <div className="form-grid">
-          <TextField label={t('warehouse')} value={form.warehouse} error={fieldErrors.warehouse} required onChange={(value) => updateForm('warehouse', value)} />
-          <TextField label={t('rack')} value={form.rack} error={fieldErrors.rack} required onChange={(value) => updateForm('rack', value)} />
-          <TextField label={t('shelf')} value={form.shelf} error={fieldErrors.shelf} required onChange={(value) => updateForm('shelf', value)} />
-          <TextField label={t('binLocation')} value={form.bin_location} error={fieldErrors.bin_location} required onChange={(value) => updateForm('bin_location', value)} />
+          <TextField label={t('storageLocation')} value={form.bin_location} error={fieldErrors.bin_location} required onChange={(value) => updateForm('bin_location', value)} />
         </div>
       </fieldset>
       <fieldset className="form-section">
         <legend>{t('formSectionExtra')}</legend>
         <div className="form-grid">
-          <TextField label={t('machineCode')} value={form.machine_code} onChange={(value) => updateForm('machine_code', value)} />
-          <TextField label={t('equipmentNumber')} value={form.equipment_number} onChange={(value) => updateForm('equipment_number', value)} />
+          <TextField label={t('equipmentDetails')} value={form.machine_code} onChange={(value) => updateForm('machine_code', value)} />
         </div>
       </fieldset>
       {formError && <div className="modal-error"><AlertCircle size={16} /> {formError}</div>}
