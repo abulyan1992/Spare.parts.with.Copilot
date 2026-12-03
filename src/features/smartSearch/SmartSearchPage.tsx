@@ -41,7 +41,6 @@ export default function SmartSearchPage() {
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [searched, setSearched] = useState(false);
 
   const debouncedSearch = useDebouncedValue(filters.search, 350);
   const debouncedWarehouse = useDebouncedValue(filters.warehouse, 350);
@@ -64,7 +63,6 @@ export default function SmartSearchPage() {
         if (!active) return;
         setResults(result.data);
         setTotal(result.count);
-        setSearched(true);
       })
       .catch(() => {
         if (active) setError(t('unableToLoadParts'));
