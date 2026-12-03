@@ -422,3 +422,58 @@ html.dark .kpi-green .kpi-icon { color: #88ddb0; background: #1c3f32; }
 @media (max-width: 430px) { .kpi-grid { grid-template-columns: 1fr; } }
 
 
+
+/* Smart Search page */
+.smart-search-page { max-width: 1380px; margin: 0 auto; padding: 42px 34px 68px; display: flex; flex-direction: column; gap: 20px; }
+.smart-search-heading h1 { margin: 0; color: var(--shell-text); font-size: clamp(29px, 4vw, 42px); letter-spacing: -1.6px; }
+.smart-search-heading p { max-width: 620px; margin-top: 10px; color: var(--shell-muted); font-size: 13px; line-height: 1.65; }
+.smart-search-panel { padding: 16px; border: 1px solid var(--shell-border); border-radius: 11px; background: var(--shell-surface); box-shadow: 0 3px 14px rgba(10, 26, 43, .05); }
+.smart-search-input { height: 52px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: var(--shell-muted); background: var(--shell-bg); border: 1px solid var(--shell-border); border-radius: 8px; transition: border-color .2s, box-shadow .2s; }
+.smart-search-input:focus-within { border-color: var(--shell-blue); box-shadow: 0 0 0 3px var(--shell-blue-soft); }
+.smart-search-input input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--shell-text); background: transparent; font-size: 14px; }
+.smart-search-input input::placeholder { color: var(--shell-muted); }
+.smart-search-input button { width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center; color: var(--shell-muted); background: none; border-radius: 5px; }
+.smart-search-input button:hover { color: var(--shell-text); background: var(--shell-border); }
+.smart-search-spinner { width: 15px; height: 15px; flex: 0 0 15px; border: 2px solid var(--shell-border); border-top-color: var(--shell-blue); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.smart-search-panel-actions { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.smart-search-panel-actions .secondary-action.is-open { color: var(--shell-blue); border-color: var(--shell-blue); }
+.smart-search-panel-actions .secondary-action b { min-width: 17px; padding: 2px 5px; border-radius: 99px; color: #fff; background: var(--shell-blue); font-size: 10px; text-align: center; }
+.smart-search-panel-actions .clear-filters { height: 38px; }
+.smart-search-advanced { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--shell-border); display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 14px; align-items: end; }
+.smart-search-check { height: 37px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: var(--shell-bg); border: 1px solid var(--shell-border); border-radius: 6px; cursor: pointer; }
+.smart-search-check input { width: 15px; height: 15px; accent-color: var(--shell-blue); cursor: pointer; }
+.smart-search-check span { color: var(--shell-text); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.smart-search-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.smart-search-field { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; color: var(--shell-muted); background: var(--shell-surface); border: 1px solid var(--shell-border); border-radius: 99px; font-size: 10px; font-weight: 600; }
+.smart-search-field svg { color: #287754; }
+.smart-search-results-card { overflow: hidden; border: 1px solid var(--shell-border); border-radius: 11px; background: var(--shell-surface); }
+.smart-search-results-list { display: flex; flex-direction: column; }
+.smart-result { display: flex; justify-content: space-between; gap: 18px; padding: 16px 18px; border-bottom: 1px solid var(--shell-border); transition: background .2s; }
+.smart-result:hover { background: var(--shell-bg); }
+.smart-result:last-child { border-bottom: 0; }
+.smart-result-main { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.smart-result-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.smart-result-title strong { color: var(--shell-text); font-size: 14px; }
+.smart-result-arabic { color: var(--shell-muted); font-size: 12px; line-height: 1.6; }
+.smart-result-codes { display: flex; flex-wrap: wrap; gap: 7px; }
+.smart-result-codes .code-cell { display: inline-flex; align-items: center; gap: 5px; }
+.smart-result-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: end; }
+.smart-result-stock { display: flex; align-items: center; gap: 6px; }
+.smart-result-stock svg { color: var(--shell-muted); }
+.smart-result-stock strong { font-size: 15px; }
+.smart-result-stock span { color: var(--shell-muted); font-size: 10px; font-weight: 600; }
+.smart-result-location { display: inline-flex; align-items: center; gap: 6px; color: var(--shell-muted); font-size: 11px; }
+.smart-result-location svg { color: var(--shell-blue); flex: 0 0 auto; }
+.smart-result-prices { display: flex; flex-direction: column; gap: 3px; color: var(--shell-muted); font-size: 11px; }
+.smart-result-prices span { display: inline-flex; align-items: center; gap: 5px; }
+.smart-result-prices span:first-child { color: var(--shell-text); font-weight: 700; }
+.smart-result-prices svg { color: #287754; }
+.smart-search-empty { min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: var(--shell-muted); padding: 30px; text-align: center; }
+.smart-search-empty strong { color: var(--shell-text); font-size: 14px; }
+.smart-search-empty span { font-size: 12px; }
+.smart-search-skeleton { height: 92px; background: linear-gradient(110deg, var(--shell-bg) 30%, var(--shell-surface) 42%, var(--shell-bg) 54%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+.smart-search-skeleton + .smart-search-skeleton { border-top: 1px solid var(--shell-border); }
+html.dark .smart-search-field { color: var(--shell-muted); }
+@media (max-width: 900px) { .smart-search-advanced { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .smart-search-page { padding: 34px 18px 55px; } .smart-search-advanced { grid-template-columns: 1fr; } .smart-result { flex-direction: column; } .smart-result-side { align-items: flex-start; text-align: start; } .smart-search-check { height: 43px; } }
